@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shore — Pre-Swap Liquidity Depth</title>
+  <link rel="icon" href="assets/logo.webp" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <img class="logo" src="assets/logo.webp" alt="Shore logo" />
+      <div>
+        <p class="eyebrow">Pre-swap liquidity depth</p>
+        <h1>Shore</h1>
+        <p class="lede">See depth, slippage, and price impact before you swap. Shore runs locally with sample pool data and never connects a wallet.</p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <form class="card" id="swap-form">
+        <h2>Check a swap</h2>
+        <label>Sample pool
+          <select id="pool"></select>
+        </label>
+        <label>Reserve in <input id="reserveIn" type="number" min="0" step="any" /></label>
+        <label>Reserve out <input id="reserveOut" type="number" min="0" step="any" /></label>
+        <label>Amount in <input id="amountIn" type="number" min="0" step="any" /></label>
+        <label>Fee (bps) <input id="feeBps" type="number" min="0" max="9999" step="1" /></label>
+        <p class="note">Read-only demo. No wallet, no signing, no external API calls.</p>
+      </form>
+
+      <section class="card result" aria-live="polite">
+        <div class="verdict-row">
+          <span id="verdict" class="badge">Deep</span>
+          <strong><span id="depthScore">100</span>/100 depth score</strong>
+        </div>
+        <dl>
+          <div><dt>Amount out</dt><dd id="amountOut">—</dd></div>
+          <div><dt>Minimum received</dt><dd id="minReceived">—</dd></div>
+          <div><dt>Spot price</dt><dd id="spotPrice">—</dd></div>
+          <div><dt>Effective price</dt><dd id="effectivePrice">—</dd></div>
+          <div><dt>Price impact</dt><dd id="priceImpact">—</dd></div>
+          <div><dt>Slippage</dt><dd id="slippage">—</dd></div>
+          <div><dt>Trade share</dt><dd id="tradeShare">—</dd></div>
+        </dl>
+        <p id="warning" class="warning"></p>
+        <p id="error" class="error"></p>
+      </section>
+    </section>
+
+    <section class="card explain">
+      <h2>How Shore reads the pool</h2>
+      <p>Shore uses the constant-product model. It compares the spot price with the effective price after pool depth and fees, then turns the gap into a clear depth verdict.</p>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
