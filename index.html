@@ -14,7 +14,7 @@
       <div>
         <p class="eyebrow">Pre-swap liquidity depth</p>
         <h1>Shore</h1>
-        <p class="lede">See depth, slippage, and price impact before you swap. Shore runs locally with sample pool data and never connects a wallet.</p>
+        <p class="lede">See depth, slippage, and price impact before you swap. Shore can load live read-only pool reserves or fall back to sample pools, and it never connects a wallet.</p>
       </div>
     </section>
 
@@ -24,11 +24,32 @@
         <label>Sample pool
           <select id="pool"></select>
         </label>
+        <fieldset class="live-box">
+          <legend>Live pool (optional)</legend>
+          <label>RPC preset
+            <select id="rpcPreset">
+              <option value="https://ethereum-rpc.publicnode.com">Ethereum</option>
+              <option value="https://arb1.arbitrum.io/rpc">Arbitrum One</option>
+              <option value="https://mainnet.base.org">Base</option>
+              <option value="custom">Custom RPC</option>
+            </select>
+          </label>
+          <label>Custom RPC URL <input id="rpcUrl" type="url" placeholder="https://…" /></label>
+          <label>Pool / pair address <input id="pairAddress" type="text" placeholder="0x…" autocomplete="off" spellcheck="false" /></label>
+          <label>Direction
+            <select id="direction">
+              <option value="0to1">token0 → token1</option>
+              <option value="1to0">token1 → token0</option>
+            </select>
+          </label>
+          <button id="loadLive" type="button">Load live reserves</button>
+          <p id="liveStatus" class="note" aria-live="polite">Sample pools stay active until live reserves load successfully.</p>
+        </fieldset>
         <label>Reserve in <input id="reserveIn" type="number" min="0" step="any" /></label>
         <label>Reserve out <input id="reserveOut" type="number" min="0" step="any" /></label>
         <label>Amount in <input id="amountIn" type="number" min="0" step="any" /></label>
         <label>Fee (bps) <input id="feeBps" type="number" min="0" max="9999" step="1" /></label>
-        <p class="note">Read-only demo. No wallet, no signing, no external API calls.</p>
+        <p class="note">Read-only checker. Live mode uses JSON-RPC eth_call only; no wallet, no signing, no transactions.</p>
       </form>
 
       <section class="card result" aria-live="polite">

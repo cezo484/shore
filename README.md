@@ -2,7 +2,7 @@
 
 Shore shows pre-swap liquidity depth and slippage before a swap.
 
-It is a local, read-only demo for constant-product AMM pools. Shore compares spot price with effective price, estimates amount out, price impact, slippage, trade share, and a simple depth score. It does not connect a wallet, sign transactions, or call external APIs.
+It is a local, read-only checker for constant-product AMM pools. Shore compares spot price with effective price, estimates amount out, price impact, slippage, trade share, and a simple depth score. It can load live pool reserves with read-only JSON-RPC `eth_call` requests, or fall back to sample pools. It does not connect a wallet, sign transactions, or send transactions.
 
 ![Shore cover](assets/cover.webp)
 
@@ -19,8 +19,10 @@ A swap can look cheap until pool depth moves the price. Shore makes that gap vis
 - Depth score from 0 to 100
 - Verdicts: Deep, Healthy, Thin, Risky, Avoid
 - Sample pools for quick demos
-- Edge-case handling for invalid reserves, amounts, and fees
-- Static app with no wallet, signing, or external API calls
+- Optional live reserves from a constant-product pair address via `eth_call` (`getReserves`, `token0`, `token1`, ERC20 `decimals`/`symbol` when available)
+- RPC presets plus custom RPC URL, with clear errors and sample fallback
+- Edge-case handling for invalid reserves, amounts, fees, addresses, and RPC responses
+- Static app with no wallet, signing, private keys, or transaction sending
 
 ## Run locally
 
@@ -57,7 +59,7 @@ node --check src/shore.js
 
 ## Safety
 
-Shore is an educational calculator. Sample pools are illustrative, not live market data. Always verify live pool state and minimum received in the actual trading interface before signing.
+Shore is an educational calculator. Live mode reads reserves at load time only; reserves can move immediately after. Sample pools are illustrative. Always verify live pool state and minimum received in the actual trading interface before signing.
 
 ## License
 

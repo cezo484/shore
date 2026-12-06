@@ -11,6 +11,10 @@ h1 { font-size:clamp(2.6rem, 7vw, 5rem); line-height:.95; margin:0; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:24px; padding:24px; box-shadow:0 18px 45px rgba(16,35,63,.07); }
 label { display:block; font-weight:650; margin:16px 0; }
 input, select { width:100%; margin-top:7px; padding:12px 13px; border:1px solid var(--line); border-radius:12px; font:inherit; background:#fbfdff; }
+.live-box { border:1px solid var(--line); border-radius:16px; padding:6px 14px 14px; margin:18px 0; background:#f7fbfd; }
+.live-box legend { font-weight:800; color:var(--teal); padding:0 6px; }
+button { width:100%; padding:12px 13px; border:0; border-radius:12px; font:inherit; font-weight:800; color:white; background:var(--teal); cursor:pointer; }
+button:disabled { opacity:.55; cursor:wait; }
 .note, .explain p { color:var(--muted); }
 .verdict-row { display:flex; justify-content:space-between; gap:16px; align-items:center; margin-bottom:18px; }
 .badge { background:#e4f6f8; color:#075e70; border:1px solid #bfe8ee; padding:8px 12px; border-radius:999px; font-weight:800; }

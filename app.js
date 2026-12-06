@@ -1,7 +1,14 @@
-import { analyzeSwap, samplePools } from "./src/shore.js";
+import { analyzeSwap, fetchLivePool, samplePools } from "./src/shore.js";
 
 const fields = ["reserveIn", "reserveOut", "amountIn", "feeBps"];
 const poolSelect = document.querySelector("#pool");
+const rpcPreset = document.querySelector("#rpcPreset");
+const rpcUrl = document.querySelector("#rpcUrl");
+const pairAddress = document.querySelector("#pairAddress");
+const direction = document.querySelector("#direction");
+const loadLive = document.querySelector("#loadLive");
+const liveStatus = document.querySelector("#liveStatus");
+let livePool = null;
 
 for (const [index, pool] of samplePools.entries()) {
   const option = document.createElement("option");
@@ -13,6 +20,18 @@ for (const [index, pool] of samplePools.entries()) {
 function setPool(index) {
   const pool = samplePools[index];
   for (const field of fields) document.querySelector(`#${field}`).value = pool[field];
+  liveStatus.textContent = "Sample pool active. Load live reserves to replace these values.";
+  render();
+}
+
+function applyLivePool() {
+  if (!livePool) return;
+  const forward = direction.value === "0to1";
+  document.querySelector("#reserveIn").value = forward ? livePool.reserve0 : livePool.reserve1;
+  document.querySelector("#reserveOut").value = forward ? livePool.reserve1 : livePool.reserve0;
+  const inSymbol = forward ? livePool.token0.symbol : livePool.token1.symbol;
+  const outSymbol = forward ? livePool.token1.symbol : livePool.token0.symbol;
+  liveStatus.textContent = `Live reserves loaded: ${inSymbol} → ${outSymbol}. Verify again before signing anywhere.`;
   render();
 }
 
@@ -37,6 +56,24 @@ function render() {
   document.querySelector("#warning").textContent = result.warning;
 }
 
+async function loadLivePool() {
+  const rpc = rpcPreset.value === "custom" ? rpcUrl.value : rpcPreset.value;
+  loadLive.disabled = true;
+  liveStatus.textContent = "Loading live reserves with read-only eth_call…";
+  const result = await fetchLivePool({ pairAddress: pairAddress.value, rpcUrl: rpc });
+  loadLive.disabled = false;
+  if (!result.ok) {
+    liveStatus.textContent = `${result.error} Sample values remain active.`;
+    return;
+  }
+  livePool = result;
+  applyLivePool();
+}
+
 poolSelect.addEventListener("change", () => setPool(Number(poolSelect.value)));
 for (const field of fields) document.querySelector(`#${field}`).addEventListener("input", render);
+rpcPreset.addEventListener("change", () => { rpcUrl.disabled = rpcPreset.value !== "custom"; });
+direction.addEventListener("change", applyLivePool);
+loadLive.addEventListener("click", loadLivePool);
+rpcUrl.disabled = true;
 setPool(0);
