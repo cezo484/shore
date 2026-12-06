@@ -25,4 +25,22 @@ dd { margin:4px 0 0; font-size:1.25rem; font-weight:800; overflow-wrap:anywhere;
 .warning { background:#fff7e6; border:1px solid #f3ddad; border-radius:14px; padding:12px; }
 .error { color:#b42318; font-weight:700; }
 .explain { margin-top:20px; }
-@media (max-width: 760px) { .hero { align-items:flex-start; } .logo { width:76px; height:76px; } .grid, dl { grid-template-columns:1fr; } }
+@media (max-width: 760px) {
+  body { overflow-x:hidden; }
+  .shell { padding:24px 14px 40px; }
+  .hero { flex-direction:column; align-items:flex-start; gap:16px; margin-bottom:20px; }
+  .logo { width:72px; height:72px; border-radius:20px; }
+  h1 { font-size:clamp(2.4rem, 14vw, 3.4rem); }
+  .lede { font-size:1rem; }
+  .grid, dl { grid-template-columns:1fr; }
+  .card { padding:18px; border-radius:20px; }
+  input, select, button { min-height:48px; font-size:16px; }
+  .live-box { padding:6px 12px 12px; }
+  .verdict-row { flex-wrap:wrap; }
+  dd { font-size:1.08rem; }
+}
+@media (max-width: 380px) {
+  .shell { padding-left:10px; padding-right:10px; }
+  .card { padding:16px; }
+  .badge { width:100%; text-align:center; }
+}
