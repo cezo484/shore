@@ -10,7 +10,7 @@ SHORE
 See liquidity depth before you swap.
 
 ## Description
-Shore is a local, read-only pre-swap checker for constant-product AMM pools. It shows amount out, minimum received, spot price, effective price, price impact, slippage, trade share, and a depth score before a user signs anything. The demo uses sample pools, connects no wallet, and makes no external API calls.
+Shore is a local, read-only pre-swap checker for constant-product AMM pools. It shows amount out, minimum received, spot price, effective price, price impact, slippage, trade share, and a depth score before a user signs anything. It supports live read-only pool data through JSON-RPC eth_call with sample-pool fallback, connects no wallet, and signs nothing.
 
 ## Category
 DeFi
@@ -19,7 +19,7 @@ DeFi
 https://github.com/cezo484/shore
 
 ## Demo / website
-[Demo link to be added after hosting]
+https://cezo484.github.io/shore/
 
 ## Video
 https://youtu.be/TWo4sZ3JqYc
