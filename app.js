@@ -9,6 +9,18 @@ const direction = document.querySelector("#direction");
 const loadLive = document.querySelector("#loadLive");
 const liveStatus = document.querySelector("#liveStatus");
 let livePool = null;
+let autoRefreshTimer = null;
+const AUTO_REFRESH_MS = 30 * 60 * 1000;
+
+function stopAutoRefresh() {
+  if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+  autoRefreshTimer = null;
+}
+
+function startAutoRefresh() {
+  stopAutoRefresh();
+  autoRefreshTimer = setInterval(loadLivePool, AUTO_REFRESH_MS);
+}
 
 for (const [index, pool] of samplePools.entries()) {
   const option = document.createElement("option");
@@ -18,6 +30,7 @@ for (const [index, pool] of samplePools.entries()) {
 }
 
 function setPool(index) {
+  stopAutoRefresh();
   const pool = samplePools[index];
   for (const field of fields) document.querySelector(`#${field}`).value = pool[field];
   liveStatus.textContent = "Sample pool active. Load live reserves to replace these values.";
@@ -68,6 +81,8 @@ async function loadLivePool() {
   }
   livePool = result;
   applyLivePool();
+  startAutoRefresh();
+  liveStatus.textContent += " Auto-refresh every 30 minutes is on.";
 }
 
 poolSelect.addEventListener("change", () => setPool(Number(poolSelect.value)));
